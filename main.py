@@ -15,7 +15,15 @@ def main():
     game_clock = pygame.time.Clock()
     dt = 0
 
+    updateable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    
+    Player.containers = (updateable, drawable)
+    
+    
     ship = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2)
+
+    
     
     while True:
         log_state()
@@ -25,8 +33,12 @@ def main():
             
             
         screen.fill("black")
-        ship.draw(screen)
-        ship.update(dt)
+
+        for u in updateable:
+            u.update(dt)
+        for d in drawable:
+            d.draw(screen)
+
         pygame.display.flip()
         dt = game_clock.tick(60) / 1000
         print(dt)
