@@ -1,6 +1,8 @@
 import pygame
 from constants import *
 from logger import log_state
+from player import *
+from circleshape import *
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -12,6 +14,8 @@ def main():
 
     game_clock = pygame.time.Clock()
     dt = 0
+
+    ship = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2)
     
     while True:
         log_state()
@@ -20,7 +24,7 @@ def main():
                 return
             
         screen.fill("black")
-
+        ship.draw(screen)
 
         pygame.display.flip()
         dt = game_clock.tick(60) / 1000
